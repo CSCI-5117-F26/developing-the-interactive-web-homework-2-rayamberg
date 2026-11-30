@@ -14,7 +14,6 @@
 				<AuthPanel />
 				<h1 class="title">Active Todos</h1>
 				<p class="mb-4"><a href="/done">See finished todos</a></p>
-
 				{#if form?.error }<p class="has-text-danger">{form.error}</p>{/if}
 				<form method="POST" action="?/create" use:enhance class="mb-5">
 					<div class="field is-grouped">
