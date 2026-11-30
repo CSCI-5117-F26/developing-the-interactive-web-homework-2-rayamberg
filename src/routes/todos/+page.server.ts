@@ -1,5 +1,7 @@
 import { getAuthedUser } from '#lib/server/auth-helpers.js';
 import { createCategory, createTodo, deleteCategory, getCategories, getTodos, setDone} from '#lib/server/db.ts'
+import { validateTodoText } from '#lib/validations.js';
+import { fail } from '@sveltejs/kit';
 
 export async function load(event) {
 	// auth check. 
@@ -18,6 +20,9 @@ export const actions = {
         const text = String(data.get('text'));
 		const user = getAuthedUser(locals);
 		const uid = String(user.id);
+
+		const error = validateTodoText(text);
+		if ( error ) return fail(400, { error: error });
 
 		await createTodo(uid, text);
 	},

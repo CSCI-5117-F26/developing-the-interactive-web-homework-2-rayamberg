@@ -4,7 +4,7 @@
 	import TodoItemControls from '#lib/components/TodoItemControls.svelte';
 	import AuthPanel from '#lib/components/AuthPanel.svelte';
 	import CategoryPanel from '#lib/components/CategoryPanel.svelte';
-	let { data } = $props();
+	let { data, form } = $props();
 </script>
 
 <section class="section">
@@ -15,6 +15,7 @@
 				<h1 class="title">Active Todos</h1>
 				<p class="mb-4"><a href="/done">See finished todos</a></p>
 
+				{#if form?.error }<p class="has-text-danger">{form.error}</p>{/if}
 				<form method="POST" action="?/create" use:enhance class="mb-5">
 					<div class="field is-grouped">
 						<div class="control is-expanded">
