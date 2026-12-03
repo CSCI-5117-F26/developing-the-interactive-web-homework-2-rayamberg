@@ -1,6 +1,8 @@
 import { getAuthedUser } from '#lib/server/auth-helpers.js';
 import { catColl, createCategory, createTodo, deleteCategory, getCategories, getTodos, setDone} from '#lib/server/db.ts'
-import { error } from '@sveltejs/kit';
+import { validateCatName } from '#lib/validations.ts';
+import { validateTodoText } from '#lib/validations.ts';
+import { error, fail } from '@sveltejs/kit';
 
 export async function load(event) {
     // auth check. 
@@ -29,6 +31,14 @@ export const actions = {
         const category = params.category;
         const uid = String(user.id);
 
+        let error = validateTodoText(text);
+        if ( error ) return fail(400, { error: error });
+
+        // need a different validation here. The current one is validating a cat name for creation
+        // and we need one for making sure category exists already...
+        error = validateCatName(category);
+        if (error) return fail(400, {error: error});
+
         await createTodo(uid, text, category);
     },
     toggleDone: async ({ locals, request }) => {
@@ -46,6 +56,9 @@ export const actions = {
         const name = String(data.get('name'));
         const user = getAuthedUser(locals);
         const uid = String(user.id);
+
+        const error = validateCatName(name);
+        if (error) return fail(400, {error: error});
 
         await createCategory(uid, name);
     },
