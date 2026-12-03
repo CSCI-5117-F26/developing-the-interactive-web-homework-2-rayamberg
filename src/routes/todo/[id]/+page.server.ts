@@ -1,5 +1,7 @@
 import { getAuthedUser } from '#lib/server/auth-helpers.js';
 import { getTodo, updateTodo, setDone, getCategories, setCategory } from '#lib/server/db.ts'
+import { validateCatName, validateTodoText } from '#lib/validations.js';
+import { fail } from '@sveltejs/kit';
 
 export async function load({ locals, params }) {
 	// auth check. 
@@ -20,6 +22,9 @@ export const actions = {
 		const uid = String(user.id);
 		const text = String(data.get('text'));
 
+		const error = validateTodoText(text);
+		if ( error ) return fail(400, { error: error });
+
 		await updateTodo(uid, id, text);
 	},
 	toggleDone: async ({ locals, request }) => {
@@ -38,6 +43,10 @@ export const actions = {
 		const user = getAuthedUser(locals);
 		const uid = String(user.id);
 		const category = String(data.get('category'));
+
+		const error = validateCatName(category);
+		if ( error ) return fail(400, { error: error });
+
 		await setCategory(uid, id, category);
 	}
 };
