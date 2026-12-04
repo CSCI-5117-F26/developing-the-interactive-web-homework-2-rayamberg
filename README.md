@@ -20,4 +20,9 @@ Please fill out all of the following sections to help us grade your submission:
 
 
 ## Any Extra Notes?
-- I chose the name faire because I saw the word "svelte" came from French. Faire is svelte for todo 👨🏻‍🎨..
+- I chose the name faire because I saw the word "svelte" came from French. Faire
+is svelte for todo 👨🏻‍🎨.  
+- I couldn't figure out how to separate form actions out from the page.server.ts
+file without breaking  things. I'm sure there is a way to do this that would
+relieve some of the code redup issues (or I could've just used server.ts files
+with an API)
