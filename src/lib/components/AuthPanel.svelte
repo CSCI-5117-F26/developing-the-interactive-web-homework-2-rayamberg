@@ -5,12 +5,12 @@
 
     async function signOut() {
        await authClient.signOut();
-       // invalidateAll is like a reset: forces server reload
+       // invalidateAll below is like a reset: forces data refresh
        await goto('/', { invalidateAll: true}) 
     }
 </script>
 
  {#if $session.data }
  <p>Signed in: {$session.data.user.email} 
-<button class="button is-small" onclick={signOut}> Sign Out</button></p>
+<button class="button is-small" onclick={signOut}>Sign Out</button></p>
 {/if}
