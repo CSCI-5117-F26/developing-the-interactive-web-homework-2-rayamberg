@@ -1,6 +1,8 @@
+<!-- Simple toggle of the done status of the todo item. -->
 <script lang="ts">
+	import type { Todo } from '#lib/types.ts';
     import { enhance } from '$app/forms';
-    let { todo } = $props();
+    let { todo }: {todo: Todo} = $props();
 </script>
 
 <form method="POST" action="?/toggleDone" use:enhance>

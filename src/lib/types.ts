@@ -4,6 +4,7 @@ export type Todo = {
     text: string,
     isDone: boolean,
     createdAt: Date
+    category?: string
 };
 
 /* Our Todo's category */

@@ -1,8 +1,15 @@
+<!-- TodoDetail: the card component that the user sees when click on a Todo and
+are seeing its /todo/:id page. It contains the TodoItemControls and
+CategoryDropdown sub components.  There is an associated form action update on
+this page itself which in combination with a built-in edit mode, allows the user
+to change the Todo text on the backend. This form action is defined in the
+page.server file using it -->
 <script lang="ts">
-	import TodoItemControls from './TodoItemControls.svelte';
+	import TodoItemControls from './TodoToggleDone.svelte';
 	import CategoryDropdown from './CategoryDropdown.svelte';
+	import type { Category, Todo } from '#lib/types.ts';
 
-	let { todo, categories } = $props();
+	let { todo, categories }: {todo: Todo, categories: Category[]} = $props();
 	let edit_mode = $state(false);
 
     function focus(element: HTMLElement) {

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import TodoItem from '#lib/components/TodoItem.svelte';
-	import TodoItemControls from '#lib/components/TodoItemControls.svelte';
+	import TodoToggleDone from '#lib/components/TodoToggleDone.svelte';
 	import AuthPanel from '#lib/components/AuthPanel.svelte';
 	import CategoryPanel from '#lib/components/CategoryPanel.svelte';
 	let { data, form } = $props();
@@ -37,7 +37,7 @@
 						class="is-flex is-align-items-center py-2"
 						style="border: 0.5px solid; border-radius: 6px;"
 					>
-						<div class="has-text-centered" style="width: 9rem;"><TodoItemControls {todo} /></div>
+						<div class="has-text-centered" style="width: 9rem;"><TodoToggleDone {todo} /></div>
 						<div style="min-width: 0; flex: 1"><TodoItem {todo} /></div>
 						{#if todo.category }<span class="tag">{todo.category}</span>{/if}
 					</div>

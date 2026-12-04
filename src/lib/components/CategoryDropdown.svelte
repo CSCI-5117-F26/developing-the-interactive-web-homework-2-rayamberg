@@ -2,8 +2,9 @@
  categories. Calls a form action called updateCat (defined in associated
  page.server.ts files) -->
 <script lang="ts">
+	import type { Todo, Category } from '#lib/types.ts';
 	import { enhance } from '$app/forms';
-	let { todo, categories } = $props();
+	let { todo, categories }: {todo: Todo, categories: Category[]} = $props();
 </script>
 
 <form method="POST" action="?/updateCat" use:enhance>

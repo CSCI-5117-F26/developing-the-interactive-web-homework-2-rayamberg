@@ -1,5 +1,9 @@
+<!-- TodoItem: represents a row in the todo list table on the main screen and
+its derivatives. -->
 <script lang="ts">
-    let { todo } = $props();
+	import type { Todo } from "#lib/types.ts";
+
+    let { todo }: {todo: Todo} = $props();
 </script>
 
 <div class="todo-item mr-4">
