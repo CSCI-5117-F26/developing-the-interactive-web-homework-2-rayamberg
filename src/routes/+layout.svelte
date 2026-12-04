@@ -1,5 +1,4 @@
 <script lang="ts">
-	import '#lib/assets/shared.css'
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 
