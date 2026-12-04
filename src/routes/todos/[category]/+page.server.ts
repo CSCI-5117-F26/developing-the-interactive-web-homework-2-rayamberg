@@ -1,5 +1,5 @@
 import { getAuthedUser } from '#lib/server/auth-helpers.js';
-import { catColl, createCategory, createTodo, deleteCategory, getCategories, getTodos, setDone} from '#lib/server/db.ts'
+import { catColl, createCategory, createTodo, deleteCategory, getCategories, getTodos, isInCategories, setDone} from '#lib/server/db.ts'
 import { validateCatName, validateTodoText } from '#lib/validations.ts';
 import { error, fail } from '@sveltejs/kit';
 
@@ -33,10 +33,7 @@ export const actions = {
         let error = validateTodoText(text);
         if ( error ) return fail(400, { error: error });
 
-        // need a different validation here. The current one is validating a cat name for creation
-        // and we need one for making sure category exists already...
-        error = validateCatName(category);
-        if (error) return fail(400, {error: error});
+        if (!isInCategories(uid, category)) return fail(400, {error: "Category not found."});
 
         await createTodo(uid, text, category);
     },

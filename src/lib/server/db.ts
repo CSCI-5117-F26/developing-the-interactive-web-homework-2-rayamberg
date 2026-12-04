@@ -141,3 +141,10 @@ export async function setCategory(uid: string, id: string, category: string) {
 
    if (result.matchedCount == 0) error(400, 'Could not find todo');
 }
+
+/* returns true if the queried category exists in the user's category list, false otherwise */
+export async function isInCategories(uid: string, category: string): Promise<boolean> {
+  const result = await catColl.findOne({uid, name: category});
+
+  return result !== null;
+}
