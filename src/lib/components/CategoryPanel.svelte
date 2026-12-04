@@ -1,4 +1,7 @@
-/* CategoryPanel: this component is the box that contains the different categories in pill form, as well as the input form to create new categories. It contains calls to form actoins createCat (the input form) and deleteCat (clicking the X on the pills), defined in the page server files */
+/* CategoryPanel: this component is the box that contains the different
+ * categories in pill form, as well as the input form to create new categories.
+ * It contains calls to form actoins createCat (the input form) and deleteCat
+ * (clicking the X on the pills), defined in the page server files */
 <script lang="ts">
 	import { enhance } from '$app/forms';
 
