@@ -1,3 +1,5 @@
+/* AuthPanel: simple component that shows the user's e-mail when they are 
+logged in along with a Sign Out button with associated TypeScript. That's it. */
 <script lang="ts">
 	import { authClient } from '#lib/auth-client.js';
 	const session = authClient.useSession();
