@@ -1,3 +1,4 @@
+/* CategoryPanel: this component is the box that contains the different categories in pill form, as well as the input form to create new categories. It contains calls to form actoins createCat (the input form) and deleteCat (clicking the X on the pills), defined in the page server files */
 <script lang="ts">
 	import { enhance } from '$app/forms';
 
@@ -6,7 +7,7 @@
 </script>
 
 <div class="box content">
-	{#each categories as category}
+	{#each categories as category (category.id)}
 		<span class="tag is-link is-light m-2"><a class="has-text-black" href="/todos/{category.name}">{category.name}</a>
         <form method="POST" action="?/deleteCat" use:enhance>
             <input type="hidden" name="id" value={category.id} />

@@ -1,3 +1,6 @@
+/* CategoryDropdown: A simple dropdown menu showing the user's available
+ * categories. Calls a form action called updateCat (defined in associated
+ * page.server.ts files) */
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	let { todo, categories } = $props();
