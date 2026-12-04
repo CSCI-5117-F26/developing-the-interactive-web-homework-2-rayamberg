@@ -3,6 +3,7 @@ import type { Category, Todo } from '#lib/types.js';
 import { MongoClient, ObjectId } from 'mongodb';
 import { MONGODB_URI } from '$app/env/private';
 import { error } from '@sveltejs/kit';
+import { attachDatabasePool } from "@vercel/functions";
 
 export const client = new MongoClient(MONGODB_URI);
 const DB_NAME = 'faire';
@@ -10,6 +11,7 @@ const DB_NAME = 'faire';
 export const db = client.db(DB_NAME);
 export const todosColl = db.collection('todos');
 export const catColl = db.collection('categories');
+attachDatabasePool(client);
 
 /* getTodos() by default will return ALL todos. If you want just the active todos (not completed)
 , then call getTodos({isDone: false}) and if you want only completed todos, call it with 
