@@ -12,7 +12,11 @@
 <div class="box content">
 	{#each categories as category (category.id)}
 		<span class="tag is-link is-light m-2"><a class="has-text-black" href="/todos/{category.name}">{category.name}</a>
-        <form method="POST" action="?/deleteCat" use:enhance>
+        <form method="POST" action="?/deleteCat" use:enhance={({ cancel }) => {
+			if (!confirm(`Are you sure you want to delete ${category.name}?`)) {
+				cancel();
+			}
+		}}>
             <input type="hidden" name="id" value={category.id} />
             <button type="submit" class="delete is-small" title="X"></button>
         </form>
