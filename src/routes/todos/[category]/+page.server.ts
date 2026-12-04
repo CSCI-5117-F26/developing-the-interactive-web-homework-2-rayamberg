@@ -1,7 +1,6 @@
 import { getAuthedUser } from '#lib/server/auth-helpers.js';
 import { catColl, createCategory, createTodo, deleteCategory, getCategories, getTodos, setDone} from '#lib/server/db.ts'
-import { validateCatName } from '#lib/validations.ts';
-import { validateTodoText } from '#lib/validations.ts';
+import { validateCatName, validateTodoText } from '#lib/validations.ts';
 import { error, fail } from '@sveltejs/kit';
 
 export async function load(event) {
