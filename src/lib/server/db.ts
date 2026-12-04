@@ -1,5 +1,5 @@
 /* Following instructions from https://www.mongodb.com/docs/drivers/node/current/connect/mongoclient/, although ignoring the stableapi params */
-import type { Todo } from '#lib/types.js';
+import type { Category, Todo } from '#lib/types.js';
 import { MongoClient, ObjectId } from 'mongodb';
 import { MONGODB_URI } from '$app/env/private';
 import { error } from '@sveltejs/kit';
@@ -91,11 +91,12 @@ export async function setDone(uid: string, id: string, isDone: boolean) {
    }
 }
 
-export async function getCategories(uid: string) {
+export async function getCategories(uid: string): Promise<Category[]> {
    const cats = await catColl.find({ uid }).toArray();
 
    return cats.map((cat) => ({
       id: cat._id.toString(),
+      uid: uid,
       name: cat.name
    }));
 }
