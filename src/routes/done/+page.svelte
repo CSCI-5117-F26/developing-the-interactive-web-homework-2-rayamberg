@@ -1,6 +1,6 @@
 <script lang="ts">
 	import AuthPanel from '#lib/components/AuthPanel.svelte';
-import TodoItem from '#lib/components/TodoItem.svelte';
+	import TodoItem from '#lib/components/TodoItem.svelte';
 	let { data } = $props();
 </script>
 
@@ -26,7 +26,7 @@ import TodoItem from '#lib/components/TodoItem.svelte';
 </section>
 
 <style>
-    .is-done {
-        opacity: 0.5;
-    }
+	.is-done {
+		opacity: 0.5;
+	}
 </style>

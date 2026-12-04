@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
 	import TodoItem from '#lib/components/TodoItem.svelte';
-	import TodoItemControls from '#lib/components/TodoToggleDone.svelte';
 	import AuthPanel from '#lib/components/AuthPanel.svelte';
 	let { data } = $props();
 </script>

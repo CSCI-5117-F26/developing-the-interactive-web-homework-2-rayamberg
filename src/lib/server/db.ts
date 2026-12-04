@@ -11,13 +11,10 @@ export const db = client.db(DB_NAME);
 export const todosColl = db.collection('todos');
 export const catColl = db.collection('categories');
 
-/*TODO: Pun intended. 
-- add return types for the exported functions. Apparently it's good practice to do that in TS */
-
 /* getTodos() by default will return ALL todos. If you want just the active todos (not completed)
 , then call getTodos({isDone: false}) and if you want only completed todos, call it with 
 {isDone: true} */
-export async function getTodos(uid: string, { isDone, category }: { isDone?: boolean, category?: string } = {}) {
+export async function getTodos(uid: string, { isDone, category }: { isDone?: boolean, category?: string } = {}): Promise<Todo[]> {
    let filter = {
       uid,
       ...(isDone !== undefined && { isDone }),

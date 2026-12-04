@@ -1,5 +1,5 @@
 import { getAuthedUser } from '#lib/server/auth-helpers.js';
-import { catColl, getCategories, getTodos, setDone} from '#lib/server/db.ts'
+import { catColl, getCategories, getTodos} from '#lib/server/db.ts'
 import { error } from '@sveltejs/kit';
 
 export async function load(event) {
