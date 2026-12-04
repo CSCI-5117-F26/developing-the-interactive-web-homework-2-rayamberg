@@ -11,12 +11,4 @@ export const auth = betterAuth({
     enabled: true
   },
   plugins: [sveltekitCookies(getRequestEvent)] //must be last
-   /*below possibly for later integration with social sign on. don't remember if we are 
-  supposed to implement social sign on or not*/ 
-   /*socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-    }
-  }*/
 });
