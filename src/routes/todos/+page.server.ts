@@ -7,7 +7,8 @@ export async function load(event) {
 	// auth check. 
 	const user = getAuthedUser(event.locals);
 	const uid = String(user.id);
-	// get all todos where isDone is false (i.e. incomplete)
+	
+	//get all incomplete todos and all user's categories
     return { 
 		todos: await getTodos(uid, {isDone: false}),
 		categories: await getCategories(uid)

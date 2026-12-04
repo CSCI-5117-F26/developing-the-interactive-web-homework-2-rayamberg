@@ -36,9 +36,9 @@ export async function getTodos(uid: string, { isDone, category }: { isDone?: boo
       ...(todo.category && { category: todo.category })
    }));
 }
-export async function getTodo(uid: string, id: string) {
+export async function getTodo(uid: string, id: string): Promise<Todo> {
    const todo = await todosColl.findOne({ _id: new ObjectId(id), uid });
-   if (!todo) error(400, 'Could not find todo.');
+   if (!todo) error(404, 'Could not find todo.');
 
    return {
       id: todo._id.toString(),
@@ -50,7 +50,7 @@ export async function getTodo(uid: string, id: string) {
    }
 }
 
-export async function createTodo(uid: string, text: string, category?: string) {
+export async function createTodo(uid: string, text: string, category?: string): Promise<void> {
    let newTodo = {
       uid,
       text,
@@ -64,7 +64,7 @@ export async function createTodo(uid: string, text: string, category?: string) {
    await todosColl.insertOne(newTodo);
 }
 
-export async function updateTodo(uid: string, id: string, text: string) {
+export async function updateTodo(uid: string, id: string, text: string): Promise<void> {
    const result = await todosColl.updateOne(
       { _id: new ObjectId(id), uid },
       { $set: { text } }
@@ -75,7 +75,7 @@ export async function updateTodo(uid: string, id: string, text: string) {
    }
 }
 
-export async function setDone(uid: string, id: string, isDone: boolean) {
+export async function setDone(uid: string, id: string, isDone: boolean): Promise<void> {
    const result = await todosColl.updateOne(
       { _id: new ObjectId(id), uid },
       { $set: { isDone } }
@@ -98,7 +98,7 @@ export async function getCategories(uid: string): Promise<Category[]> {
    }));
 }
 
-export async function createCategory(uid: string, name: string) {
+export async function createCategory(uid: string, name: string): Promise<void> {
    //still needs validation
    await catColl.insertOne({
       uid,
@@ -106,7 +106,7 @@ export async function createCategory(uid: string, name: string) {
    })
 }
 
-export async function deleteCategory(uid: string, id: string) {
+export async function deleteCategory(uid: string, id: string): Promise<void> {
    //get category to use its name later
    const cat = await catColl.findOne({_id: new ObjectId(id), uid });
 
@@ -123,7 +123,7 @@ export async function deleteCategory(uid: string, id: string) {
    );
 }
 
-export async function setCategory(uid: string, id: string, category: string) {
+export async function setCategory(uid: string, id: string, category: string): Promise<void> {
    if (category) {
       const result = await catColl.findOne({ uid, name: category });
       if (!result) {

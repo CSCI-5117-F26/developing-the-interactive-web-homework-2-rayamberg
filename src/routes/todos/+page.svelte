@@ -4,7 +4,6 @@
 	import TodoToggleDone from '#lib/components/TodoToggleDone.svelte';
 	import AuthPanel from '#lib/components/AuthPanel.svelte';
 	import CategoryPanel from '#lib/components/CategoryPanel.svelte';
-	import type { Category } from '#lib/types.js';
 	let { data, form } = $props();
 </script>
 
