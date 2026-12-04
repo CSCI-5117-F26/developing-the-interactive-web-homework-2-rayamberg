@@ -1,12 +1,12 @@
-/* CategoryPanel: this component is the box that contains the different
- * categories in pill form, as well as the input form to create new categories.
- * It contains calls to form actoins createCat (the input form) and deleteCat
- * (clicking the X on the pills), defined in the page server files */
+<!-- CategoryPanel: this component is the box that contains the different
+  categories in pill form, as well as the input form to create new categories.
+  It contains calls to form actoins createCat (the input form) and deleteCat
+  (clicking the X on the pills), defined in the page server files -->
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import type { Category } from '#lib/types.ts';
 
-    // consider making a Category type in types.ts
-	let { categories } = $props();
+	let { categories }: { categories: Category[] } = $props();
 </script>
 
 <div class="box content">
@@ -14,7 +14,7 @@
 		<span class="tag is-link is-light m-2"><a class="has-text-black" href="/todos/{category.name}">{category.name}</a>
         <form method="POST" action="?/deleteCat" use:enhance>
             <input type="hidden" name="id" value={category.id} />
-            <button type="submit" class="delete is-small"></button>
+            <button type="submit" class="delete is-small" title="X"></button>
         </form>
         </span> 
 	{:else}

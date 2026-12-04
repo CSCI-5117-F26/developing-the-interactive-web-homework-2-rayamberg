@@ -5,3 +5,10 @@ export type Todo = {
     isDone: boolean,
     createdAt: Date
 };
+
+/* Our Todo's category */
+export type Category = {
+    id: string,
+    uid: string,
+    name: string
+};
